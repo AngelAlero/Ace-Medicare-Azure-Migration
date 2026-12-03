@@ -2,7 +2,7 @@
 
 ## Project Summary & Tasks Completed
 In this project, I acted as a Cloud Solutions Architect to plan the migration of **Ace Medicare Clinics** from an aging on-premises server room to **Microsoft Azure**. Specifically, I completed the following tasks:
-1. **Workload Assessment:** Evaluated 5 real-world clinical IT workloads (Electronic Health Records, Patient Portal, SQL Database, Radiology Imaging, and Staff Email) for cloud readiness.
+1. **Workload Assessment:** Evaluated 5 core on-premises clinical IT workloads (Electronic Health Records, Patient Portal, SQL Database, Radiology Imaging, and Staff Email) for cloud readiness.
 2. **Migration Mapping (The 5 Rs):** Mapped each on-premises scenario to an appropriate Azure cloud service using Rehost, Refactor, Rearchitect, and Replace strategies.
 3. **Financial & TCO Analysis:** Built a 3-year Total Cost of Ownership (TCO) comparison evaluating CapEx vs. OpEx spending (detailed in `tco-calculation-sheet.txt`).
 4. **Compliance & Cost Optimization:** Designed a HIPAA/NDPR security architecture and a post-migration governance roadmap (detailed in `optimization-roadmap.txt`).
@@ -17,10 +17,7 @@ Ace Medicare Clinics currently runs 16 physical servers inside its main facility
 * **Capital Expenditure (CapEx - On-Premises Model):** CapEx requires spending large sums of money upfront to buy physical servers, storage hard drives, and networking gear. Ace Medicare Clinics bears 100% of the risk if hardware breaks or sits idle at night.
 * **Operating Expenditure (OpEx - Azure Cloud Model):** OpEx means renting computing power from Microsoft Azure over the internet with zero upfront hardware purchase. Ace Medicare Clinics pays a predictable monthly bill based on actual usage, shifting IT from a fixed capital burden to an agile operating expense.
 * **Azure Shared Responsibility Model:** On-premises, the clinic IT team manages everything from physical building locks and air conditioning to software patches. In Azure, Microsoft manages physical data center security, hardware failures, and host networking, while Ace Medicare Clinics manages patient data security, user access, and application configuration.
-### Deliverables Overview
-* **Architecture & Business Case (`README.md`):** Maps 6 clinical workloads across the **5 Rs of Cloud Migration** (Rehost, Refactor, Rearchitect, Rebuild, Replace) with Azure SKUs, a 4-stage workflow, and HIPAA/NDPR controls.
-* **Financial & TCO Model (`tco-calculation-sheet.txt`):** Comparative breakdown of historical, projected on-premises, and Azure OpEx spend.
-* **Post-Migration Governance (`optimization-roadmap.txt`):** 4-phase FinOps and compliance roadmap covering healthcare optimization use cases.
+
 
 ---
 
@@ -31,10 +28,7 @@ Ace Medicare Clinics currently runs 16 physical servers inside its main facility
 * **Assigned Strategy (Rehost / Lift & Shift):** Moving an existing server directly to the cloud without modifying application code.
 * **Mapped Azure Service:** **Azure Virtual Machines (IaaS - Infrastructure as a Service)**
 * **How the Azure Service Works & Use Case:** Azure Virtual Machines provide on-demand, scalable virtualized servers hosted in Microsoft data centers. By rehosting the EHR system onto memory-optimized Azure VMs (E-series), Ace Medicare Clinics eliminates failing on-site hardware immediately with zero code changes while gaining automated backups and disaster recovery via **Azure Site Recovery**.
-## 1. Core Azure Fundamentals & Governance
-* **CapEx to OpEx:** Replaces upfront hardware refreshes with consumption-based billing using Azure Hybrid Benefit and Reserved Instances.
-* **Shared Responsibility:** Microsoft secures physical data centers and hardware, while Ace Medicare Clinics manages identities, access controls, and patient data encryption.
-* **High Availability:** Resources deploy across Availability Zones under logical Resource Groups with high uptime SLAs.
+
 
 ### Scenario 2: Patient Appointment Booking and Lab Results Portal
 * **On-Premises Setup:** Patients log into an ASP.NET web portal hosted on a local IIS web server. Heavy Monday morning traffic (8:00 AM – 11:00 AM) frequently overwhelms the local server and causes slowdowns.
@@ -54,19 +48,14 @@ Ace Medicare Clinics currently runs 16 physical servers inside its main facility
 * **Assigned Strategy (Rearchitect):** Redesigning data storage architecture to leverage cloud-native APIs and tiered object storage.
 * **Mapped Azure Services:** **Azure Health Data Services (DICOM Service)** + **Azure Blob Storage**
 * **How the Azure Service Works & Use Case:** Azure Health Data Services natively ingests and manages medical imaging using standard DICOM protocols, backed by Azure Blob Storage. New X-rays stay in the fast **Hot Tier** for instant doctor viewing, automatically move to the **Cool Tier** after 90 days, and shift to the low-cost **Archive Tier** after 1 year to satisfy 7-year legal retention laws affordably.
-## 2. On-Premises Scenarios & Azure Service Mapping (The "5 Rs")
+
 
 ### Scenario 5: Clinic Staff Email and Clinical Messaging
 * **On-Premises Setup:** 800 doctors, nurses, and staff across Ace Medicare Clinics use an aging on-premises Microsoft Exchange 2016 email server that suffers downtime whenever local power fluctuates.
 * **Assigned Strategy (Replace):** Retiring an in-house server and adopting a commercial Software-as-a-Service (SaaS) solution.
 * **Mapped Cloud Service:** **Microsoft 365 (Exchange Online & Microsoft Teams - SaaS)**
 * **How the Azure Service Works & Use Case:** Microsoft 365 delivers fully managed enterprise email and collaboration over the internet with a 99.9% uptime SLA, eliminating physical server maintenance while giving clinic staff encrypted email and HIPAA-compliant Teams chat.
-* **Scenario 1 (Main EHR System) — REHOST:** Migrates server workloads via **Azure Virtual Machines (`Standard_E8s_v5`)** and **Azure Site Recovery**.
-* **Scenario 2 (Appointment Portal) — REFACTOR:** Migrates web portals to **Azure App Service (Premium v3)** fronted by **Azure Application Gateway (WAF v2)**.
-* **Scenario 3 (Patient & Billing DB) — REFACTOR:** Moves databases to **Azure SQL Managed Instance (Business Critical Tier)** with automated backups and point-in-time restore.
-* **Scenario 4 (Radiology Image Archive) — REARCHITECT:** Replaces local SAN storage with **Azure Health Data Services (DICOM)** and **Azure Blob Storage (GRS)** tiered via lifecycle policies.
-* **Scenario 5 (Triage Intake Tool) — REBUILD:** Replaces legacy databases with **Azure Static Web Apps**, **Azure Functions**, and **Azure Cosmos DB (Serverless)**.
-* **Scenario 6 (Staff Email & Messaging) — REPLACE:** Retires physical servers in favor of **Microsoft 365 E3 (Exchange Online & Teams SaaS)**.
+
 
 ---
 
@@ -89,6 +78,4 @@ Because Ace Medicare Clinics processes Protected Health Information (PHI), the A
 * **Sustainability Impact:** Consolidating 16 local servers and 24/7 air conditioning onto Microsoft’s renewable-energy data centers reduces Ace Medicare Clinics’ IT carbon footprint by **~74%**.
 * **When On-Premises Remains Better:** Real-time **urgent care patient monitors** and **diagnostic imaging acquisition terminals** require zero-latency local operation even if external internet fails. These remain on-premises and are governed centrally through **Azure Arc**.
 
-## 4. Healthcare Compliance (HIPAA & NDPR) and Hybrid Boundaries
-* **Compliance Controls:** HIPAA BAA signed with Microsoft; AES-256 encryption at rest via **Azure Key Vault** and TLS in transit; **Private Endpoints** and **Entra ID MFA/Conditional Access**; immutable audit logging via **Microsoft Defender for Cloud**.
-* **Hybrid & Sustainability:** Consolidating local servers cuts IT carbon emissions significantly while local imaging consoles remain on-premises, governed centrally through **Azure Arc**.
+ng local servers cuts IT carbon emissions significantly while local imaging consoles remain on-premises, governed centrally through **Azure Arc**.

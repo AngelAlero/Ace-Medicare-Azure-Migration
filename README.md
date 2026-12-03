@@ -2,8 +2,8 @@
 
 ## Project Summary & Tasks Completed
 In this project, I acted as a Cloud Solutions Architect to plan the migration of **Ace Medicare Clinics** from an aging on-premises server room to **Microsoft Azure**. Specifically, I completed the following tasks:
-1. **Workload Assessment:** Evaluated 5 core on-premises clinical IT workloads (Electronic Health Records, Patient Portal, SQL Database, Radiology Imaging, and Staff Email) for cloud readiness.
-2. **Migration Mapping (The 5 Rs):** Mapped each on-premises scenario to an appropriate Azure cloud service using Rehost, Refactor, Rearchitect, and Replace strategies.
+1. **Workload Assessment:** Evaluated 6 core on-premises clinical IT workloads (Electronic Health Records, Patient Portal, SQL Database, Radiology Imaging, and Staff Email) for cloud readiness.
+2. **Migration Mapping (The 5 Rs):** Mapped each on-premises scenario to an appropriate Azure cloud service using Rehost, Refactor, Rearchitect, Rebuild and Replace strategies.
 3. **Financial & TCO Analysis:** Built a 3-year Total Cost of Ownership (TCO) comparison evaluating CapEx vs. OpEx spending (detailed in `tco-calculation-sheet.txt`).
 4. **Compliance & Cost Optimization:** Designed a HIPAA/NDPR security architecture and a post-migration governance roadmap (detailed in `optimization-roadmap.txt`).
 ## Executive Summary & Financial Snapshot
@@ -56,6 +56,14 @@ Ace Medicare Clinics currently runs 16 physical servers inside its main facility
 * **Mapped Cloud Service:** **Microsoft 365 (Exchange Online & Microsoft Teams - SaaS)**
 * **How the Azure Service Works & Use Case:** Microsoft 365 delivers fully managed enterprise email and collaboration over the internet with a 99.9% uptime SLA, eliminating physical server maintenance while giving clinic staff encrypted email and HIPAA-compliant Teams chat.
 
+* 
+* ### Scenario 6: Outpatient Walk-In Triage & Vitals Intake Tool
+- **On-Premises Setup:** Front-desk nurses record walk-in patient vitals using an outdated Microsoft Access database stored on a shared local network folder, causing file locks and slowdowns during busy clinic hours.
+- **Assigned Strategy (Rebuild):** Retiring legacy local software and building a brand-new, cloud-native serverless application from scratch.
+- **Mapped Azure Services:** **Azure Static Web Apps**, **Azure Functions**, and **Azure Cosmos DB (Serverless)**
+- **How the Azure Service Works & Use Case:** Azure Static Web Apps hosts the lightweight browser intake form globally, **Azure Functions** processes nurse submissions on demand without managing servers, and **Azure Cosmos DB** stores patient triage records with millisecond latency and automatic multi-zone replication.
+
+
 
 ---
 
@@ -66,7 +74,7 @@ Because Ace Medicare Clinics processes Protected Health Information (PHI), the A
 * **Azure Virtual Network (VNet) & Private Endpoints:** Patient databases are placed inside an isolated private VNet with public internet access disabled, reachable only via an encrypted **Azure VPN Gateway**.
 * **Microsoft Entra ID:** Enforces Multi-Factor Authentication (MFA) and Role-Based Access Control (RBAC) so staff only access records permitted for their clinical role.
 * **Microsoft Defender for Cloud:** Continuously audits Azure resources against the built-in **HIPAA / HITRUST** compliance standard and alerts IT administrators to any security misconfiguration.
-## 3. Step-by-Step Migration Execution Workflow
+## 4. Step-by-Step Migration Execution Workflow
 1. **Stage 1 (Weeks 1–2):** Inventory CPU, RAM, and IOPS across servers using the **Azure Migrate Appliance**.
 2. **Stage 2 (Weeks 3–4):** Provision Hub-and-Spoke **Azure VNets**, site-to-site **VPN Gateway**, **Azure Key Vault**, and **Microsoft Entra ID** RBAC.
 3. **Stage 3 (Weeks 5–8):** Replicate VMs, migrate SQL databases via **Azure Database Migration Service**, transfer DICOM images via **AzCopy**, and switch to M365.
@@ -74,8 +82,8 @@ Because Ace Medicare Clinics processes Protected Health Information (PHI), the A
 
 ---
 
-## 4. Sustainability and Hybrid Cloud Boundaries
+## 5. Sustainability and Hybrid Cloud Boundaries
 * **Sustainability Impact:** Consolidating 16 local servers and 24/7 air conditioning onto Microsoft’s renewable-energy data centers reduces Ace Medicare Clinics’ IT carbon footprint by **~74%**.
 * **When On-Premises Remains Better:** Real-time **urgent care patient monitors** and **diagnostic imaging acquisition terminals** require zero-latency local operation even if external internet fails. These remain on-premises and are governed centrally through **Azure Arc**.
 
-ng local servers cuts IT carbon emissions significantly while local imaging consoles remain on-premises, governed centrally through **Azure Arc**.
+
